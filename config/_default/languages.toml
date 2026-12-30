@@ -1,0 +1,15 @@
+################ Chinese language ##################
+[zh]
+title = "Kuioma 的个人博客"
+label = "中文"
+locale = "zh-cn"
+contentDir = "content/chinese"
+weight = 1
+
+################ English language ##################
+[en]
+title = "Kuioma's Blog"
+label = "En"
+locale = "en-us"
+contentDir = "content/english"
+weight = 2

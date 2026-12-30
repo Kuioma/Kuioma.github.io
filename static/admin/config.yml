@@ -1,0 +1,261 @@
+# Sveltia CMS 配置文件（访问 https://kuioma.github.io/admin/ 使用）
+
+backend:
+  name: github
+  repo: Kuioma/Kuioma.github.io
+  branch: main
+  # 默认可直接使用页面上的「Sign In with Token」填入 GitHub Personal Access Token（零额外服务器）。
+  # 如果你后续部署了 Cloudflare Worker OAuth 代理以支持一键 GitHub 登录，可取消下面注释并填写你的 Worker 地址：
+  # base_url: https://sveltia-cms-auth.your-subdomain.workers.dev
+
+site_url: https://kuioma.github.io
+display_url: https://kuioma.github.io
+
+# 上传图片保存在 assets/images/uploads，文章内以 /images/uploads/... 引用（Hugoplate 会自动优化为 WebP）
+media_folder: assets/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog_zh
+    label: 中文博客文章
+    label_singular: 中文文章
+    folder: content/chinese/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    sortable_fields: ["date", "title", "draft"]
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+        required: true
+      - label: 发布时间
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - label: 草稿（勾选后不会公开发布）
+        name: draft
+        widget: boolean
+        default: false
+      - label: 摘要描述
+        name: description
+        widget: text
+        required: false
+      - label: 封面图
+        name: image
+        widget: image
+        required: false
+        default: "/images/image-placeholder.png"
+      - label: 分类
+        name: categories
+        widget: list
+        required: false
+        default: ["随笔"]
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: 作者（需与作者资料中的名称一致）
+        name: author
+        widget: string
+        default: "Kuioma"
+      - label: SEO 标题（可选）
+        name: meta_title
+        widget: string
+        required: false
+        default: ""
+      - label: 正文
+        name: body
+        widget: markdown
+
+  - name: blog_en
+    label: English Blog Posts
+    label_singular: English Post
+    folder: content/english/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    sortable_fields: ["date", "title", "draft"]
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Publish Date
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+      - label: Description
+        name: description
+        widget: text
+        required: false
+      - label: Cover Image
+        name: image
+        widget: image
+        required: false
+        default: "/images/image-placeholder.png"
+      - label: Categories
+        name: categories
+        widget: list
+        required: false
+        default: ["Notes"]
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: Author
+        name: author
+        widget: string
+        default: "Kuioma"
+      - label: Meta Title (Optional)
+        name: meta_title
+        widget: string
+        required: false
+        default: ""
+      - label: Body
+        name: body
+        widget: markdown
+
+  - name: authors_zh
+    label: 作者资料（中文）
+    label_singular: 作者
+    folder: content/chinese/authors
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - label: 名称
+        name: title
+        widget: string
+        required: true
+      - label: 邮箱
+        name: email
+        widget: string
+        required: false
+      - label: 头像
+        name: image
+        widget: image
+        required: false
+        default: "/images/avatar.png"
+      - label: 一句话简介
+        name: description
+        widget: text
+        required: false
+      - label: 社交链接
+        name: social
+        widget: list
+        required: false
+        fields:
+          - label: 平台名
+            name: name
+            widget: string
+          - label: 图标类名（Font Awesome）
+            name: icon
+            widget: string
+            default: "fa-brands fa-github"
+          - label: 链接
+            name: link
+            widget: string
+      - label: 详细介绍
+        name: body
+        widget: markdown
+
+  - name: authors_en
+    label: Authors (English)
+    label_singular: Author
+    folder: content/english/authors
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - label: Name
+        name: title
+        widget: string
+        required: true
+      - label: Email
+        name: email
+        widget: string
+        required: false
+      - label: Avatar
+        name: image
+        widget: image
+        required: false
+        default: "/images/avatar.png"
+      - label: Bio Summary
+        name: description
+        widget: text
+        required: false
+      - label: Social Links
+        name: social
+        widget: list
+        required: false
+        fields:
+          - label: Name
+            name: name
+            widget: string
+          - label: Icon Class (Font Awesome)
+            name: icon
+            widget: string
+            default: "fa-brands fa-github"
+          - label: URL
+            name: link
+            widget: string
+      - label: Bio Body
+        name: body
+        widget: markdown
+
+  - name: pages
+    label: 固定页面 / Static Pages
+    files:
+      - name: about_zh
+        label: 关于我（中文）
+        file: content/chinese/about/_index.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: SEO 标题, name: meta_title, widget: string, required: false }
+          - { label: 页面描述, name: description, widget: text, required: false }
+          - { label: 配图, name: image, widget: image, required: false }
+          - { label: 布局, name: layout, widget: hidden, default: "about" }
+          - { label: 草稿, name: draft, widget: boolean, default: false }
+          - { label: 正文, name: body, widget: markdown }
+      - name: about_en
+        label: About Me (English)
+        file: content/english/about/_index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Meta Title, name: meta_title, widget: string, required: false }
+          - { label: Description, name: description, widget: text, required: false }
+          - { label: Image, name: image, widget: image, required: false }
+          - { label: Layout, name: layout, widget: hidden, default: "about" }
+          - { label: Draft, name: draft, widget: boolean, default: false }
+          - { label: Body, name: body, widget: markdown }
+      - name: privacy_zh
+        label: 隐私政策（中文）
+        file: content/chinese/pages/privacy-policy.md
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: SEO 标题, name: meta_title, widget: string, required: false }
+          - { label: 描述, name: description, widget: text, required: false }
+          - { label: 草稿, name: draft, widget: boolean, default: false }
+          - { label: 正文, name: body, widget: markdown }
+      - name: privacy_en
+        label: Privacy Policy (English)
+        file: content/english/pages/privacy-policy.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Meta Title, name: meta_title, widget: string, required: false }
+          - { label: Description, name: description, widget: text, required: false }
+          - { label: Draft, name: draft, widget: boolean, default: false }
+          - { label: Body, name: body, widget: markdown }

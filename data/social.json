@@ -1,0 +1,19 @@
+{
+  "main": [
+    {
+      "name": "github",
+      "icon": "fab fa-github",
+      "link": "https://github.com/Kuioma"
+    },
+    {
+      "name": "twitter",
+      "icon": "fab fa-twitter",
+      "link": "https://twitter.com/"
+    },
+    {
+      "name": "rss",
+      "icon": "fas fa-rss",
+      "link": "/index.xml"
+    }
+  ]
+}

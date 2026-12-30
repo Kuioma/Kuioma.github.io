@@ -1,0 +1,236 @@
+# Pages CMS 配置文件（访问 https://app.pagescms.org/ 用 GitHub 一键登录后直接选择本仓库即可写作）
+
+media:
+  input: assets/images/uploads
+  output: /images/uploads
+
+content:
+  - name: blog-zh
+    label: 中文博客文章
+    type: collection
+    path: content/chinese/blog
+    exclude:
+      - _index.md
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft, categories]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布时间
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: description
+        label: 摘要描述
+        type: text
+      - name: image
+        label: 封面图
+        type: image
+        default: /images/image-placeholder.png
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+        default:
+          - 随笔
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: author
+        label: 作者
+        type: string
+        default: Kuioma
+      - name: meta_title
+        label: SEO 标题
+        type: string
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve:
+            - hugo-shortcodes
+
+  - name: blog-en
+    label: English Blog Posts
+    type: collection
+    path: content/english/blog
+    exclude:
+      - _index.md
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft, categories]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish Date
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: description
+        label: Description
+        type: text
+      - name: image
+        label: Cover Image
+        type: image
+        default: /images/image-placeholder.png
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+        default:
+          - Notes
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: author
+        label: Author
+        type: string
+        default: Kuioma
+      - name: meta_title
+        label: Meta Title
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          preserve:
+            - hugo-shortcodes
+
+  - name: authors-zh
+    label: 作者资料（中文）
+    type: collection
+    path: content/chinese/authors
+    exclude:
+      - _index.md
+    fields:
+      - name: title
+        label: 名称
+        type: string
+        required: true
+      - name: email
+        label: 邮箱
+        type: string
+      - name: image
+        label: 头像
+        type: image
+        default: /images/avatar.png
+      - name: description
+        label: 一句话简介
+        type: text
+      - name: body
+        label: 详细介绍
+        type: rich-text
+
+  - name: authors-en
+    label: Authors (English)
+    type: collection
+    path: content/english/authors
+    exclude:
+      - _index.md
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: email
+        label: Email
+        type: string
+      - name: image
+        label: Avatar
+        type: image
+        default: /images/avatar.png
+      - name: description
+        label: Bio Summary
+        type: text
+      - name: body
+        label: Bio Body
+        type: rich-text
+
+  - name: about-zh
+    label: 关于我（中文）
+    type: file
+    path: content/chinese/about/_index.md
+    fields:
+      - name: title
+        label: 标题
+        type: string
+      - name: meta_title
+        label: SEO 标题
+        type: string
+      - name: description
+        label: 页面描述
+        type: text
+      - name: image
+        label: 配图
+        type: image
+      - name: layout
+        label: 布局
+        type: string
+        hidden: true
+        default: about
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: about-en
+    label: About Me (English)
+    type: file
+    path: content/english/about/_index.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: meta_title
+        label: Meta Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: image
+        label: Image
+        type: image
+      - name: layout
+        label: Layout
+        type: string
+        hidden: true
+        default: about
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text

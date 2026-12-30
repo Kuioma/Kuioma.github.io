@@ -1,0 +1,57 @@
+############# Chinese navigation ##############
+
+# main menu
+[[main]]
+name = "首页"
+url = "/"
+weight = 1
+
+[[main]]
+name = "博客"
+url = "/blog"
+weight = 2
+
+[[main]]
+name = "分类"
+url = "/categories"
+weight = 3
+
+[[main]]
+name = "关于"
+url = "/about"
+weight = 4
+
+[[main]]
+weight = 5
+name = "更多"
+
+[[main]]
+parent = "更多"
+name = "标签"
+url = "/tags"
+
+[[main]]
+parent = "更多"
+name = "作者"
+url = "/authors"
+
+[[main]]
+parent = "更多"
+name = "联系"
+url = "/contact"
+
+# footer menu
+[[footer]]
+name = "博客"
+url = "/blog"
+weight = 1
+
+[[footer]]
+name = "关于"
+url = "/about"
+weight = 2
+
+[[footer]]
+name = "隐私政策"
+url = "/privacy-policy"
+weight = 3
