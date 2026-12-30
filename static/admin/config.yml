@@ -24,7 +24,7 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     extension: md
     format: frontmatter
-    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    summary: "{{title}} ({{date}})"
     sortable_fields: ["date", "title", "draft"]
     fields:
       - label: 标题
@@ -79,7 +79,7 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     extension: md
     format: frontmatter
-    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    summary: "{{title}} ({{date}})"
     sortable_fields: ["date", "title", "draft"]
     fields:
       - label: Title
